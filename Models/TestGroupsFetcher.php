@@ -96,10 +96,23 @@ class TestGroupsFetcher
         $table = array();
         foreach ($groups as $group)
         {
+            $partsCount = $group->getPartsCount();
             $tableRow = array();
-            $tableRow['rowLink'] = rtrim($_SERVER['REQUEST_URI'], '/').'/'.$group->getUrl();
-            $tableRow[0] = $group->getName();
-            $tableRow[1] = $group->getPartsCount();
+            $tableRow['partless'] = ($partsCount === 1);
+
+            if ($partsCount === 1)
+            {
+                $tableRow['rowLink'] = rtrim($_SERVER['REQUEST_URI'], '/').'/'.$group->getUrl();
+                $tableRow[0] = $group->getName();
+                $tableRow[1] = $group->getNaturalsCount();
+                $tableRow[2] = $group->getPicturesCount();
+            }
+            else
+            {
+                $tableRow['rowLink'] = rtrim($_SERVER['REQUEST_URI'], '/').'/'.$group->getUrl();
+                $tableRow[0] = $group->getName();
+                $tableRow[1] = $group->getPartsCount();
+            }
             
             array_push($table, $tableRow);
         }

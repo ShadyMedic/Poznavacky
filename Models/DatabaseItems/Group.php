@@ -169,6 +169,25 @@ class Group extends Folder
         $this->naturals = $allNaturals;
     }
 
+
+    /**
+     * Metoda sčítající počet přírodnin ve všech částech a navracející jejich součet
+     * @return int Počet přírodnin v této poznávačce
+     * @throws DatabaseException
+     */
+    public function getNaturalsCount(): int
+    {
+        if (!$this->isDefined($this->parts))
+        {
+            $this->loadParts();
+        }
+
+        $sum = 0;
+        foreach ($this->parts as $part) { $sum += $part->getNaturalsCount(); }
+
+        return $sum;
+    }
+
     /**
      * Metoda navracející část patřící do této poznávačky jako pole objektů
      * @return array Pole částí jako objekty
@@ -213,6 +232,24 @@ class Group extends Folder
                 $this->parts[] = $part;
             }
         }
+    }
+
+    /**
+     * Metoda sčítající počet obrázků ve všech částech a navracející jejich součet
+     * @return int Počet obrázků v této poznávačce
+     * @throws DatabaseException
+     */
+    public function getPicturesCount(): int
+    {
+        if (!$this->isDefined($this->parts))
+        {
+            $this->loadParts();
+        }
+
+        $sum = 0;
+        foreach ($this->parts as $part) { $sum += $part->getPicturesCount(); }
+
+        return $sum;
     }
 
     /**
