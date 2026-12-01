@@ -69,6 +69,7 @@ function natural(name)
 
         let nextUrl = this.pictures[this.lastPicture];
         $("#main-img").attr("src", "images/loading.svg"); //načítací gif bude zobrazován, dokud se plně nenačte obrázek
+        $("#main-img").removeAttr("data-failed-src");
         $("#main-img").on("load", function()
         {
             $("#main-img").off("load");
@@ -88,6 +89,7 @@ function natural(name)
 
         //zobrazení ikony načítání
         $("#main-img").attr("src","images/loading.svg");
+        $("#main-img").removeAttr("data-failed-src");
 
         let url = window.location.href;
         if (url.endsWith('/')) { url = url.slice(0, -1); } //odstranění trailing slashe (pokud je přítomen)
@@ -250,5 +252,6 @@ function updateNatural(offset)
  */
 function imgErrorHandle()
 {
+    $("#main-img").attr("data-failed-src", $("#main-img").attr("src")); //Za účelem získání adresy při hlášení
     $("#main-img").attr("src", '/images/file-error_o.svg');
 }
