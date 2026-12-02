@@ -128,6 +128,9 @@ function submitReport()
     let $reason = $("#report-reason").find(".selected");
     let isCompletlyLoaded = $("#main-img").get(0).complete;
     let picUrl = $("#main-img").attr("src");
+    if (picUrl.startsWith("/images/")) { //Lokální placeholder (file-error_o.svg)
+        picUrl = $("#main-img").attr("data-failed-src");
+    }
     let reasonInfo = "";
     
     let $additionalInfoElement = $(".additional-report-info").find("*:visible:first");
