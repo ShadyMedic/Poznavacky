@@ -208,6 +208,7 @@ function next()
         
     //nastavení načítání
     $("#main-img").attr("src","images/loading.svg");
+    $("#main-img").removeAttr("data-failed-src");
     
     $("#result").hide();
     $("#answer").val("");
@@ -235,5 +236,6 @@ function next()
  */
 function imgErrorHandle()
 {
+    $("#main-img").attr("data-failed-src", $("#main-img").attr("src")); //Za účelem získání adresy při hlášení
     $("#main-img").attr("src", '/images/file-error_o.svg');
 }
