@@ -1,9 +1,10 @@
 desktop.ini
 .buildpath
 .project
+local
+local/
 .settings/
 .idea/
 vendor/
-local/
 log/
 external/
