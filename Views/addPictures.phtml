@@ -32,19 +32,42 @@
         <button id="url-confirm-button" class="btn border-btn primary non-transparent submit-button">OK</button>
     </div>
     <div class="add-pictures-preview disabled">
-        <a id="commons-link" class="btn border-btn primary non-transparent" target="_blank" rel="noopener">
-            <span><b>Vyhledat na Commons</b></span><img class="logo" src="images/commons-logo.png" alt="Logo Wikimedia Commmons">
-        </a>
+        <button id="commons-button" class="btn border-btn primary non-transparent" target="_blank" rel="noopener">
+            <span><b>Rychlé přidání z Commons</b></span>
+            <img class="logo" src="images/commons-logo.png" alt="Logo Wikimedia Commmons">
+        </button>
         <a id="duck-link" class="btn border-btn primary non-transparent" target=_blank rel="noopener">
-            <span>Vyhledat na DuckDuckGo</span><img class="logo" src="images/duck-logo.png" alt="Logo DuckDuckGo">       
-        </a>  
+            <span>Vyhledat na DuckDuckGo</span>
+            <img class="logo" src="images/duck-logo.png" alt="Logo DuckDuckGo">
+        </a>
         <a id="google-link" class="btn border-btn primary non-transparent" target=_blank rel="noopener">
-            <span>Vyhledat na Google</span><img class="logo" src="images/google-logo.png" alt="Logo Google">       
-        </a>  
+            <span>Vyhledat na Google</span>
+            <img class="logo" src="images/google-logo.png" alt="Logo Google">
+        </a>
         <button id="submit-picture-button" class="btn border-btn primary non-transparent">Přidat obrázek</button>
     </div>
     <div class="add-pictures-picture">
         <img id="preview-img" class="img" src="images/blank.gif" alt="Nenačtený obrázek">
         <img id="preview-img-hidden" style="display: none;" alt="Nenačtený obrázek">
     </div>
+</div>
+
+<div id="commons-gallery-wrapper" style="display:none;">
+    <div id="commons-gallery-header" style="
+    display: flex;
+    justify-content: space-between;
+    padding-bottom: 1rem;">
+        <span>Vybrané obrázky: <b id="commons-gallery-selected-count">0</b></span>
+        <button id="commons-gallery-confirm-button">Přidat</button>
+    </div>
+    <div id="commons-thumbnail-template" style="display: none;">
+        <div class="commons-thumbnail" data-image="{{{IMAGE}}}" data-author="{{{AUTHOR}}}" data-license="{{{LICENSE}}}" data-license-link="{{{LICENSELINK}}}" style="background-image: url('{{{THUMB}}}');height: 150px;max-width: 250px;min-width: 250px;background-size: contain;background-repeat: no-repeat;display: inline;">
+            <div class="commons-thumbnail-overlay" style="display:none;background-color: white;opacity: 50%;width: 100%;height: 100%;pointer-events: none;"></div>
+            <a class="commons-thumb-info" href="{{{INFO}}}" target="_blank">i</a>
+        </div>
+    </div>
+    <div id="commons-gallery" style="display: flex; flex-wrap: wrap;">
+    <!-- Sem bude JavaScript kopírovat <div class=".commons-thumbnail">s -->
+    </div>
+    <div><button id="commons-gallery-load-more-button">Načíst více obrázků</button></div>
 </div>
