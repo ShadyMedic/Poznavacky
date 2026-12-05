@@ -204,6 +204,7 @@ function submitClassCode(event)
                             classDomItem = classDomItem.replace(/{groups}/g, classData.groupsCount);
                             classDomItem = classDomItem.replace(/{status}/g, 'closed');
                             $(classDomItem).insertAfter('ul > .btn:last');
+                            $('ul > .btn:last').click(function(event) {redirectToClass(event)});
                         }
                         newMessage(message, "success");
                     }
