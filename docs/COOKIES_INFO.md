@@ -82,6 +82,6 @@ doménu `poznavacky.com` a klikněte na `Odebrat`, případně `Odstranit`.
 Na mobilních prohlížečích naleznete tuto možnost na podobném místě,
 avšak obvykle v menu "Nastavení webu". V případě problémů nás můžete
 kontaktovat na e-mailové adrese
-[*poznavacky@email.com*](mailto:poznavacky@email.com).
+[*info@poznavacky.com*](mailto:info@poznavacky.com).
 
 ##### *Platnost k 20. dubnu 2021*

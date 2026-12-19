@@ -22,14 +22,14 @@ class EmailSender
      * @param string $to Adresát e-mailu
      * @param string $subject Předmět e-mailu
      * @param string $message Obsah e-mailu
-     * @param string $fromAddress Adresa odesílatele e-maulu (defaultně poznavacky@email.com)
+     * @param string $fromAddress Adresa odesílatele e-maulu (defaultně info@poznavacky.com)
      * @param string $fromName Jméno odesílatele e-mailu (defaultně Poznávačky)
      * @param boolean $isHTML TRUE, pokud e-mail obsahuje HTML
      * @param boolean $appendIcon TRUE, pokud má být k e-mailu připojena ikona poznávaček (čili zda se odesílá pohled využívající ikonu)
      * @return boolean TRUE, pokud se odeslání e-mailu zdařilo, FALSE, pokud ne
      * @throws Exception Pokud se e-mail nepodaří odeslat
      */
-    public function sendMail(string $to, string $subject, string $message, string $fromAddress = 'poznavacky@email.com',
+    public function sendMail(string $to, string $subject, string $message, string $fromAddress = 'info@poznavacky.com',
                              string $fromName = 'Poznávačky', bool $isHTML = true, bool $appendIcon = true): bool
     {
         $mail = $this->setMail($to, $subject, $message, $fromAddress, $fromName, $isHTML, $appendIcon);
@@ -41,14 +41,14 @@ class EmailSender
      * @param string $to Adresát e-mailu
      * @param string $subject Předmět e-mailu
      * @param string $message Obsah e-mailu
-     * @param string $fromAddress Adresa odesílatele e-maulu (defaultně poznavacky@email.com)
+     * @param string $fromAddress Adresa odesílatele e-maulu (defaultně info@poznavacky.com)
      * @param string $fromName Jméno odesílatele e-mailu (defaultně Poznávačky)
      * @param boolean $isHTML TRUE, pokud e-mail obsahuje HTML
      * @return PHPMailer Nastavený e-mailový objekt
      * @throws Exception Pokud se nepodaří nastavit některou z e-mailových adres (odesílatel, adresát, adresa pro
      *     odpověď)
      */
-    public function setMail(string $to, string $subject, string $message, string $fromAddress = 'poznavacky@email.com',
+    public function setMail(string $to, string $subject, string $message, string $fromAddress = 'info@poznavacky.com',
                             string $fromName = 'Poznávačky', bool $isHTML = true, bool $appendIcon = true): PHPMailer
     {
         $mail = new PHPMailer();
